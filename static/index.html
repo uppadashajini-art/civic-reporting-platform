@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Civic Reporter — Citizen + Admin</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <!-- Leaflet for map (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+e2r2m0fZb3qvYb4L2V6YqC8Y3m5w2h6kU9g8mY2M=" crossorigin=""/>
+</head>
+<body>
+  <header>
+    <h1>Civic Reporter</h1>
+    <div class="role-toggle">
+      <button id="citizenBtn" class="active">Citizen</button>
+      <button id="adminBtn">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="citizenSection">
+      <h2>Report an issue</h2>
+      <form id="reportForm">
+        <label>Category
+          <select name="category" id="category">
+            <option value="pothole">Pothole</option>
+            <option value="streetlight">Streetlight</option>
+            <option value="garbage">Garbage / Overflow</option>
+            <option value="water">Water leak</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Description (optional)
+          <textarea name="description" id="description" rows="3" placeholder="Short note..."></textarea>
+        </label>
+        <label>Photo (optional)
+          <input type="file" accept="image/*" id="imageInput" name="image">
+        </label>
+        <div class="coords">
+          <button type="button" id="useLocation">Use my current location</button>
+          <div id="locationDisplay">No location selected</div>
+        </div>
+        <input type="hidden" id="latitude" name="latitude">
+        <input type="hidden" id="longitude" name="longitude">
+        <button type="submit" id="submitReport">Submit report</button>
+      </form>
+
+      <section id="myReports">
+        <h3>Your recent reports</h3>
+        <ul id="reportsList"></ul>
+      </section>
+    </section>
+
+    <section id="adminSection" style="display:none;">
+      <h2>Admin Dashboard</h2>
+      <div class="admin-controls">
+        <label>Filter by category:
+          <select id="filterCategory">
+            <option value="">All</option>
+            <option value="pothole">Pothole</option>
+            <option value="streetlight">Streetlight</option>
+            <option value="garbage">Garbage / Overflow</option>
+            <option value="water">Water leak</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <button id="refreshReports">Refresh</button>
+      </div>
+      <div id="map" style="height:60vh;"></div>
+      <div id="reportDetails"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Starter project — modify for production. Works best with an internet connection for map tiles (Leaflet).</small>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-o9N1j7tG3fYc3dVd0z0qQ8b6s1G6Z3v9r+Z9+3q0b0M=" crossorigin=""></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

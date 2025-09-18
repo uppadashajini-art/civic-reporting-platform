@@ -1,0 +1,18 @@
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;display:flex;min-height:100vh;flex-direction:column}
+header{background:#0b5; padding:12px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:1.2rem}
+.role-toggle button{margin-left:6px;padding:6px 10px;border-radius:6px;border:0;cursor:pointer}
+.role-toggle .active{background:rgba(0,0,0,0.1)}
+main{flex:1;padding:16px}
+form{max-width:720px;background:#f7f7f7;padding:12px;border-radius:8px}
+label{display:block;margin-bottom:8px}
+textarea{width:100%}
+button{background:#0b5;color:#fff;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+.coords{margin:8px 0}
+#map{margin-top:12px;border-radius:8px;overflow:hidden}
+#reportDetails{margin-top:8px}
+footer{padding:8px;text-align:center;background:#efefef}
+ul#reportsList{list-style:none;padding-left:0}
+ul#reportsList li{padding:8px;border-bottom:1px solid #ddd}
+.small-img{max-width:140px;display:block;margin-top:6px}
